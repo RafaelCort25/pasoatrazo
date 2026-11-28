@@ -29,6 +29,10 @@ jobs:
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
+        with:
+          # Enables Pages on first run; without this the first deploy fails until someone
+          # clicks Settings -> Pages -> Source: GitHub Actions.
+          enablement: true
 
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
