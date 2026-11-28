@@ -65,13 +65,17 @@ jobs:
             echo "::error::SIGNING_KEYSTORE_BASE64 is missing. Add the four SIGNING_* secrets (docs/KEYSTORE.md section 4)."
             exit 1
           fi
-          # GitHub's secret box can arrive with CR/LF or spaces if it was pasted from an editor,
-          # which makes `base64 -d` fail with "invalid input". Strip all whitespace first.
-          printf '%s' "$KEYSTORE_BASE64" | tr -d '[:space:]' | base64 -d > release.jks || true
+          # A copied value can carry a BOM, quotes or line breaks, which makes `base64 -d` fail
+          # with "invalid input". Keep only characters that are valid base64 and report the
+          # received length, so a bad paste is diagnosable without ever printing the secret.
+          RAW_LEN=${#KEYSTORE_BASE64}
+          CLEAN=$(printf '%s' "$KEYSTORE_BASE64" | tr -cd 'A-Za-z0-9+/=')
+          echo "secret length: ${RAW_LEN} characters (${#CLEAN} valid base64 characters)"
+          printf '%s' "$CLEAN" | base64 -d > release.jks || true
           SIZE=$(wc -c < release.jks | tr -d ' ')
           echo "decoded keystore: ${SIZE} bytes"
           if [ "${SIZE:-0}" -lt 1000 ]; then
-            echo "::error::The decoded keystore is only ${SIZE} bytes. The secret must be the exact content of keys/KEYSTORE_BASE64.txt (5868 characters starting with MIIRLAIBAzCC). Re-copy it with no line breaks."
+            echo "::error::The decoded keystore is only ${SIZE} bytes. Expected: the exact content of keys/KEYSTORE_BASE64.txt (5868 characters, starts with MIIRLAIBAzCC, ends with VwICJxA=). Delete the secret and re-create it by opening that file and copying everything."
             exit 1
           fi
 
