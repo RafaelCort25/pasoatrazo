@@ -6,6 +6,8 @@ Paso a Trazo is an original Android drawing app: guided lessons that teach you t
 full free canvas with layers, pressure support and unlimited undo. It is distributed as a directly downloadable APK
 (no Play Store), works completely offline and collects no data at all.
 
+> **Descargar:** <https://rafaelcort25.github.io/pasoatrazo/> · **Releases:** <https://github.com/RafaelCort25/pasoatrazo/releases>
+
 > **Originalidad:** este proyecto no copia nombre, logo, assets, lecciones, textos ni capturas de Simply Draw ni de
 > ninguna otra app. Todo el contenido (lecciones, iconos, interfaz, textos) se creó para este repositorio.
 
@@ -60,7 +62,7 @@ permiso de almacenamiento. Ver [PRIVACY.md](PRIVACY.md).
 
 ## Instalar (usuario final)
 
-1. Descarga `paso-a-trazo-v1.0.0.apk` desde la página de descargas o desde *Releases*.
+1. Descarga `paso-a-trazo-v1.0.0.apk` desde la [página de descargas](https://rafaelcort25.github.io/pasoatrazo/) o desde [Releases](https://github.com/RafaelCort25/pasoatrazo/releases/latest).
 2. Comprueba el SHA-256 que se muestra en la web (ver [docs/INSTALL.md](docs/INSTALL.md)).
 3. Acepta el aviso de Android de "instalar apps de origen desconocido" para tu navegador o gestor de archivos.
 4. Instala y abre. No hace falta conexión.
@@ -109,6 +111,12 @@ Los tests de UI corren en la JVM con Robolectric, así que CI no necesita emulad
 - `pages.yml` — publica `docs/` en GitHub Pages.
 
 Ver [docs/KEYSTORE.md](docs/KEYSTORE.md) para los secretos de firma.
+
+Estado actual del proyecto:
+
+- CI en `main`: <https://github.com/RafaelCort25/pasoatrazo/actions/workflows/ci.yml>
+- Release firmada al crear un tag: <https://github.com/RafaelCort25/pasoatrazo/actions/workflows/release.yml>
+- Web de descarga: <https://rafaelcort25.github.io/pasoatrazo/>
 
 ## Licencia
 
