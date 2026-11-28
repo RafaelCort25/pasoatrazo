@@ -60,11 +60,34 @@ jobs:
         env:
           KEYSTORE_BASE64: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
         run: |
-          if [ -z "$KEYSTORE_BASE64" ]; then
-            echo "::error::SIGNING_KEYSTORE_BASE64 secret is missing. See docs/KEYSTORE.md (section 4) and add the four SIGNING_* secrets."
+          set -euo pipefail
+          if [ -z "${KEYSTORE_BASE64:-}" ]; then
+            echo "::error::SIGNING_KEYSTORE_BASE64 is missing. Add the four SIGNING_* secrets (docs/KEYSTORE.md section 4)."
             exit 1
           fi
-          printf '%s' "$KEYSTORE_BASE64" | base64 -d > release.jks
+          # GitHub's secret box can arrive with CR/LF or spaces if it was pasted from an editor,
+          # which makes `base64 -d` fail with "invalid input". Strip all whitespace first.
+          printf '%s' "$KEYSTORE_BASE64" | tr -d '[:space:]' | base64 -d > release.jks || true
+          SIZE=$(wc -c < release.jks | tr -d ' ')
+          echo "decoded keystore: ${SIZE} bytes"
+          if [ "${SIZE:-0}" -lt 1000 ]; then
+            echo "::error::The decoded keystore is only ${SIZE} bytes. The secret must be the exact content of keys/KEYSTORE_BASE64.txt (5868 characters starting with MIIRLAIBAzCC). Re-copy it with no line breaks."
+            exit 1
+          fi
+
+      # Fails in seconds, with the offending secret named, if the keystore or its password is wrong.
+      - name: Verify keystore opens
+        env:
+          STORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
+        run: |
+          set -euo pipefail
+          if ! keytool -list -keystore release.jks -storepass "$STORE_PASSWORD" -alias "$KEY_ALIAS" > /dev/null 2>keytool.err; then
+            echo "::error::Could not open the keystore. Check SIGNING_STORE_PASSWORD and SIGNING_KEY_ALIAS. keytool said:"
+            cat keytool.err
+            exit 1
+          fi
+          echo "keystore OK for alias $KEY_ALIAS"
 
       - name: Build signed release APK
         env:
