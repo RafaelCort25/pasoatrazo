@@ -2,5 +2,5 @@
 <resources>
     <string name="app_name">Paso a Trazo</string>
     <!-- Change this single line when publishing your own fork. -->
-    <string name="releases_url" translatable="false">https://github.com/USUARIO/paso-a-trazo/releases</string>
+    <string name="releases_url" translatable="false">https://github.com/RafaelCort25/pasoatrazo/releases</string>
 </resources>

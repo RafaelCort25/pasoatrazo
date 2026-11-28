@@ -70,7 +70,7 @@ Requisitos: Android 7.0 (API 24) o superior.
 ## Compilar
 
 ```bash
-git clone https://github.com/USUARIO/paso-a-trazo.git
+git clone https://github.com/RafaelCort25/pasoatrazo.git
 cd paso-a-trazo
 ./gradlew assembleDebug          # APK de depuración
 ./gradlew test                   # tests de dominio + UI (JVM, sin emulador)

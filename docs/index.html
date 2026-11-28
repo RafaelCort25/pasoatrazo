@@ -103,11 +103,11 @@
         capas, presión de lápiz y deshacer ilimitado. Sin cuentas, sin anuncios y sin conexión.
       </p>
       <div class="cta-row">
-        <a id="download" class="btn" href="https://github.com/OWNER/paso-a-trazo/releases/latest">
+        <a id="download" class="btn" href="https://github.com/RafaelCort25/pasoatrazo/releases/latest">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19,9h-4V3H9v6H5l7,7 7,-7zM5,18v2h14v-2H5z"/></svg>
           Descargar APK
         </a>
-        <a class="btn secondary" id="all-releases" href="https://github.com/OWNER/paso-a-trazo/releases">Todas las versiones</a>
+        <a class="btn secondary" id="all-releases" href="https://github.com/RafaelCort25/pasoatrazo/releases">Todas las versiones</a>
       </div>
       <div class="status" id="status" role="status" aria-live="polite">Buscando la última versión…</div>
       <div class="badges">
@@ -203,7 +203,7 @@
       <p>
         La app <strong>no declara el permiso <code>INTERNET</code></strong>: no puede conectarse a ningún sitio,
         ni por error. No hay servidores. Los dibujos y el progreso se guardan solo en tu dispositivo.
-        Puedes leer la política completa en <a data-doc="PRIVACY.md" href="https://github.com/OWNER/paso-a-trazo/blob/main/PRIVACY.md">PRIVACY.md</a>.
+        Puedes leer la política completa en <a data-doc="PRIVACY.md" href="https://github.com/RafaelCort25/pasoatrazo/blob/main/PRIVACY.md">PRIVACY.md</a>.
       </p>
     </section>
 
@@ -212,12 +212,12 @@
       <p>
         El código está en GitHub con licencia MIT (código) y CC BY 4.0 (lecciones, iconos y textos). Puedes
         compilarlo tú mismo, revisar el APK o proponer lecciones nuevas:
-        <a href="https://github.com/OWNER/paso-a-trazo">github.com/OWNER/paso-a-trazo</a>.
+        <a href="https://github.com/RafaelCort25/pasoatrazo">github.com/RafaelCort25/pasoatrazo</a>.
       </p>
       <p class="meta">
-        Documentación: <a data-doc="docs/ARCHITECTURE.md" href="https://github.com/OWNER/paso-a-trazo/blob/main/docs/ARCHITECTURE.md">arquitectura</a> ·
-        <a data-doc="docs/LESSONS.md" href="https://github.com/OWNER/paso-a-trazo/blob/main/docs/LESSONS.md">cómo añadir lecciones</a> ·
-        <a data-doc="docs/INSTALL.md" href="https://github.com/OWNER/paso-a-trazo/blob/main/docs/INSTALL.md">instalación detallada</a>.
+        Documentación: <a data-doc="docs/ARCHITECTURE.md" href="https://github.com/RafaelCort25/pasoatrazo/blob/main/docs/ARCHITECTURE.md">arquitectura</a> ·
+        <a data-doc="docs/LESSONS.md" href="https://github.com/RafaelCort25/pasoatrazo/blob/main/docs/LESSONS.md">cómo añadir lecciones</a> ·
+        <a data-doc="docs/INSTALL.md" href="https://github.com/RafaelCort25/pasoatrazo/blob/main/docs/INSTALL.md">instalación detallada</a>.
       </p>
     </section>
   </main>
@@ -241,7 +241,7 @@
       var repo = segments.length ? segments[0] : "paso-a-trazo";
       return owner + "/" + repo;
     }
-    return "OWNER/paso-a-trazo";
+    return "RafaelCort25/pasoatrazo";
   }
 
   var slug = repoSlug();
@@ -255,7 +255,7 @@
 
   allEl.href = releasesPage;
   downloadEl.href = releasesPage + "/latest";
-  var repoLink = document.querySelector('a[href="https://github.com/OWNER/paso-a-trazo"]');
+  var repoLink = document.querySelector('a[href="https://github.com/RafaelCort25/pasoatrazo"]');
   if (repoLink) repoLink.href = "https://github.com/" + slug;
 
   // GitHub Pages serves markdown as plain text, so documentation links point at the blob view.
