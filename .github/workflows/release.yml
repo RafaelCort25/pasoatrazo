@@ -1,0 +1,95 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install SDK platform and build tools
+        run: |
+          yes | sdkmanager --licenses > /dev/null 2>&1 || true
+          sdkmanager --install "platforms;android-36" "build-tools;36.1.0" "platform-tools"
+
+      - name: Make wrapper executable
+        run: chmod +x ./gradlew
+
+      - name: Run tests before shipping
+        run: ./gradlew --no-daemon :domain:test :data:testDebugUnitTest :ui:testDebugUnitTest :app:testDebugUnitTest
+
+      - name: Decode release keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "::error::SIGNING_KEYSTORE_BASE64 secret is missing. See docs/KEYSTORE.md"
+            exit 1
+          fi
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d > release.jks
+
+      - name: Build signed release APK
+        env:
+          SIGNING_KEYSTORE: release.jks
+          SIGNING_STORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
+          SIGNING_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
+          SIGNING_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
+        run: ./gradlew --no-daemon assembleRelease
+
+      - name: Verify signature
+        run: |
+          BT="${ANDROID_HOME}/build-tools/36.1.0"
+          "${BT}/apksigner" verify --verbose --print-certs app/build/outputs/apk/release/app-release.apk
+
+      - name: Name artefacts and compute checksum
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          if [ -z "$VERSION" ] || [ "$VERSION" = "$GITHUB_REF_NAME" ]; then VERSION="dev"; fi
+          mkdir -p dist
+          cp app/build/outputs/apk/release/app-release.apk "dist/paso-a-trazo-v${VERSION}.apk"
+          cd dist
+          sha256sum "paso-a-trazo-v${VERSION}.apk" > "paso-a-trazo-v${VERSION}.apk.sha256"
+          cat "paso-a-trazo-v${VERSION}.apk.sha256"
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Paso a Trazo ${{ github.ref_name }}
+          generate_release_notes: true
+          files: |
+            dist/*.apk
+            dist/*.sha256
+          body: |
+            ## Paso a Trazo ${{ github.ref_name }}
+
+            APK firmado, listo para instalar. Requiere Android 7.0 (API 24) o superior.
+
+            **Verifica el SHA-256** antes de instalar (ver `docs/INSTALL.md`).
+
+            - Instalar: descarga el `.apk` y acepta el aviso de "apps de origen desconocido".
+            - Privacidad: sin permisos, sin internet, sin datos recolectados.
+
+      - name: Remove keystore
+        if: always()
+        run: rm -f release.jks

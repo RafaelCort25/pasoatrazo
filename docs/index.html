@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Paso a Trazo — Aprende a dibujar paso a paso (APK gratis)</title>
+<meta name="description" content="Paso a Trazo es una app Android original para aprender a dibujar paso a paso, con lienzo libre y capas. Gratis, sin anuncios, sin cuentas y sin internet. Descarga el APK." />
+<meta name="theme-color" content="#E4572E" />
+<meta property="og:title" content="Paso a Trazo — Aprende a dibujar paso a paso" />
+<meta property="og:description" content="21 lecciones originales, lienzo libre con capas y deshacer ilimitado. Gratis, sin anuncios, sin internet." />
+<meta property="og:type" content="website" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23E4572E'/%3E%3Cpath d='M26 70 Q40 30 62 52 Q74 34 78 40' stroke='%23FFFDF8' stroke-width='9' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+<style>
+  :root {
+    --ink: #1d1d1f;
+    --paper: #fffdf8;
+    --muted: #5c5850;
+    --terra: #e4572e;
+    --terra-dark: #b8431f;
+    --steel: #457b9d;
+    --sand: #f2cc8f;
+    --line: rgba(29, 29, 31, .12);
+    --card: #ffffff;
+    --shadow: 0 10px 30px rgba(29, 29, 31, .08);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #ededed;
+      --paper: #141414;
+      --muted: #b8b3ab;
+      --line: rgba(237, 237, 237, .16);
+      --card: #1e1d1c;
+      --shadow: 0 10px 30px rgba(0, 0, 0, .5);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+  header.hero { padding: 64px 0 40px; display: grid; gap: 28px; grid-template-columns: 1.2fr .8fr; align-items: center; }
+  @media (max-width: 800px) { header.hero { grid-template-columns: 1fr; padding-top: 40px; } }
+  .eyebrow { color: var(--terra); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: 12px; }
+  h1 { font-size: clamp(34px, 6vw, 54px); line-height: 1.05; margin: 10px 0 14px; letter-spacing: -.02em; }
+  .lede { font-size: 18px; color: var(--muted); max-width: 46ch; margin: 0 0 24px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--terra); color: #fff; text-decoration: none;
+    padding: 15px 22px; border-radius: 14px; font-weight: 700; font-size: 17px;
+    box-shadow: var(--shadow); transition: transform .15s ease, background .15s ease;
+    border: none; cursor: pointer;
+  }
+  .btn:hover { background: var(--terra-dark); transform: translateY(-1px); }
+  .btn.secondary { background: transparent; color: var(--ink); border: 1.5px solid var(--line); box-shadow: none; }
+  .btn.secondary:hover { background: var(--card); }
+  .meta { font-size: 13px; color: var(--muted); }
+  .phone {
+    width: 100%; max-width: 300px; margin-left: auto; aspect-ratio: 9 / 18.5;
+    border-radius: 34px; background: var(--card); border: 8px solid #2a2a2a;
+    box-shadow: var(--shadow); position: relative; overflow: hidden; display: grid; place-items: center;
+  }
+  .phone svg { width: 90%; height: auto; }
+  main section { padding: 36px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 26px; margin: 0 0 14px; letter-spacing: -.01em; }
+  h3 { font-size: 17px; margin: 0 0 6px; }
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  ol.steps { margin: 0; padding-left: 22px; }
+  ol.steps li { margin-bottom: 10px; }
+  code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+  .checksum {
+    display: block; margin-top: 10px; padding: 12px 14px; border-radius: 12px;
+    background: var(--card); border: 1px dashed var(--line); word-break: break-all;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px;
+  }
+  .notice { border-left: 4px solid var(--sand); padding: 12px 16px; background: var(--card); border-radius: 0 12px 12px 0; color: var(--muted); font-size: 14.5px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .badge { font-size: 12.5px; padding: 5px 11px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); color: var(--muted); }
+  footer { padding: 36px 0 60px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+  a { color: var(--steel); }
+  .status { font-size: 14px; color: var(--muted); margin-top: 10px; min-height: 21px; }
+  .status.error { color: #c0392b; }
+  .shots { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+  .shots img { width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line); background: var(--card); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <div class="eyebrow">Android · gratis · sin anuncios</div>
+      <h1>Aprende a dibujar paso a trazo</h1>
+      <p class="lede">
+        <strong>Paso a Trazo</strong> te guía con 21 lecciones originales y te deja practicar en un lienzo libre con
+        capas, presión de lápiz y deshacer ilimitado. Sin cuentas, sin anuncios y sin conexión.
+      </p>
+      <div class="cta-row">
+        <a id="download" class="btn" href="https://github.com/OWNER/paso-a-trazo/releases/latest">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19,9h-4V3H9v6H5l7,7 7,-7zM5,18v2h14v-2H5z"/></svg>
+          Descargar APK
+        </a>
+        <a class="btn secondary" id="all-releases" href="https://github.com/OWNER/paso-a-trazo/releases">Todas las versiones</a>
+      </div>
+      <div class="status" id="status" role="status" aria-live="polite">Buscando la última versión…</div>
+      <div class="badges">
+        <span class="badge">Android 7.0+</span>
+        <span class="badge">~9 MB</span>
+        <span class="badge">Sin permisos</span>
+        <span class="badge">100% offline</span>
+        <span class="badge">Código abierto</span>
+      </div>
+    </div>
+
+    <div class="phone" aria-hidden="true">
+      <svg viewBox="0 0 200 300" role="img">
+        <rect x="0" y="0" width="200" height="300" rx="0" fill="#fffdf8"/>
+        <path d="M30 210 Q55 120 100 160 Q135 120 160 150" stroke="#E4572E" stroke-width="9" fill="none" stroke-linecap="round"/>
+        <path d="M40 240 Q70 200 100 225 Q130 200 165 230" stroke="#457B9D" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="7 7"/>
+        <circle cx="100" cy="70" r="16" fill="none" stroke="#457B9D" stroke-width="5"/>
+        <rect x="24" y="268" width="40" height="16" rx="8" fill="#F2CC8F"/>
+        <rect x="72" y="268" width="40" height="16" rx="8" fill="#F2CC8F"/>
+        <rect x="120" y="268" width="40" height="16" rx="8" fill="#F2CC8F"/>
+      </svg>
+    </div>
+  </header>
+
+  <main>
+    <section id="descarga">
+      <h2>Descargar e instalar</h2>
+      <ol class="steps">
+        <li>Pulsa <strong>Descargar APK</strong>. Se descarga el archivo desde GitHub Releases.</li>
+        <li>Comprueba el <strong>SHA-256</strong> con el valor de esta página (abajo).</li>
+        <li>Abre el archivo y acepta el aviso de Android: <em>Ajustes → Permitir desde esta fuente</em>.</li>
+        <li>Instala y abre. No pide permisos ni conexión.</li>
+      </ol>
+
+      <div class="notice" style="margin-top:18px">
+        Android avisa siempre que instalas una app fuera de Play Store. Es normal: esta app no está en la tienda
+        porque usa distribución directa, sin intermediarios ni cuotas.
+      </div>
+
+      <h3 style="margin-top:24px">SHA-256 del APK publicado</h3>
+      <code class="checksum" id="checksum">— pendiente de cargar —</code>
+      <p class="meta" style="margin-top:8px">
+        Compruébalo con <code>sha256sum archivo.apk</code> (Linux/macOS) o
+        <code>Get-FileHash archivo.apk -Algorithm SHA256</code> (Windows).
+      </p>
+    </section>
+
+    <section id="funciones">
+      <h2>Qué incluye</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Lienzo libre de verdad</h3>
+          <p>Lápiz, pluma, marcador y borrador; grosor, opacidad y selector de color. Zoom, paneo y rotación opcional con dos dedos.</p>
+        </div>
+        <div class="card">
+          <h3>Capas y deshacer ilimitado</h3>
+          <p>Hasta 6 capas con visibilidad y opacidad. El historial guarda trazos, no bitmaps, así que puedes deshacer sin límite.</p>
+        </div>
+        <div class="card">
+          <h3>21 lecciones originales</h3>
+          <p>Siete de cada nivel. Guías semitransparentes paso a paso, pista por paso, repetir y ver el resultado final.</p>
+        </div>
+        <div class="card">
+          <h3>Lápiz con presión</h3>
+          <p>Si tu stylus reporta presión, el trazo responde. Con rechazo de palma para que la mano no manche.</p>
+        </div>
+        <div class="card">
+          <h3>Galería y exportación</h3>
+          <p>Guarda, abre, duplica y borra dibujos. Exporta PNG o JPG a la galería y comparte con el menú del sistema.</p>
+        </div>
+        <div class="card">
+          <h3>Privacidad real</h3>
+          <p>Sin permiso de internet, sin analítica, sin publicidad, sin cuentas. Todo se queda en tu teléfono.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="capturas">
+      <h2>Así se ve</h2>
+      <div class="grid shots">
+        <img src="img/01-home.png" alt="Pantalla de inicio con racha y progreso" loading="lazy" />
+        <img src="img/02-lessons.png" alt="Listado de lecciones por nivel" loading="lazy" />
+        <img src="img/03-lesson-player.png" alt="Lección paso a paso con guías" loading="lazy" />
+        <img src="img/04-editor.png" alt="Editor de dibujo con capas y herramientas" loading="lazy" />
+        <img src="img/05-gallery.png" alt="Galería de dibujos" loading="lazy" />
+        <img src="img/06-onboarding.png" alt="Onboarding" loading="lazy" />
+      </div>
+      <p class="meta">Capturas generadas desde la app real con Robolectric, no son mockups.</p>
+    </section>
+
+    <section id="privacidad">
+      <h2>Privacidad</h2>
+      <p>
+        La app <strong>no declara el permiso <code>INTERNET</code></strong>: no puede conectarse a ningún sitio,
+        ni por error. No hay servidores. Los dibujos y el progreso se guardan solo en tu dispositivo.
+        Puedes leer la política completa en <a data-doc="PRIVACY.md" href="https://github.com/OWNER/paso-a-trazo/blob/main/PRIVACY.md">PRIVACY.md</a>.
+      </p>
+    </section>
+
+    <section id="proyecto">
+      <h2>Proyecto abierto</h2>
+      <p>
+        El código está en GitHub con licencia MIT (código) y CC BY 4.0 (lecciones, iconos y textos). Puedes
+        compilarlo tú mismo, revisar el APK o proponer lecciones nuevas:
+        <a href="https://github.com/OWNER/paso-a-trazo">github.com/OWNER/paso-a-trazo</a>.
+      </p>
+      <p class="meta">
+        Documentación: <a data-doc="docs/ARCHITECTURE.md" href="https://github.com/OWNER/paso-a-trazo/blob/main/docs/ARCHITECTURE.md">arquitectura</a> ·
+        <a data-doc="docs/LESSONS.md" href="https://github.com/OWNER/paso-a-trazo/blob/main/docs/LESSONS.md">cómo añadir lecciones</a> ·
+        <a data-doc="docs/INSTALL.md" href="https://github.com/OWNER/paso-a-trazo/blob/main/docs/INSTALL.md">instalación detallada</a>.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div>Paso a Trazo · 2026 · MIT + CC BY 4.0 · Sin datos recolectados.</div>
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  // The site is served from GitHub Pages, so the repository can be derived from the host
+  // (owner.github.io/repo). For local previews a placeholder is used instead.
+  function repoSlug() {
+    var host = window.location.hostname || "";
+    var segments = (window.location.pathname || "").split("/").filter(Boolean);
+    if (host.endsWith("github.io")) {
+      var owner = host.split(".")[0];
+      var repo = segments.length ? segments[0] : "paso-a-trazo";
+      return owner + "/" + repo;
+    }
+    return "OWNER/paso-a-trazo";
+  }
+
+  var slug = repoSlug();
+  var releasesPage = "https://github.com/" + slug + "/releases";
+  var api = "https://api.github.com/repos/" + slug + "/releases/latest";
+
+  var downloadEl = document.getElementById("download");
+  var allEl = document.getElementById("all-releases");
+  var statusEl = document.getElementById("status");
+  var checksumEl = document.getElementById("checksum");
+
+  allEl.href = releasesPage;
+  downloadEl.href = releasesPage + "/latest";
+  var repoLink = document.querySelector('a[href="https://github.com/OWNER/paso-a-trazo"]');
+  if (repoLink) repoLink.href = "https://github.com/" + slug;
+
+  // GitHub Pages serves markdown as plain text, so documentation links point at the blob view.
+  Array.prototype.forEach.call(document.querySelectorAll("a[data-doc]"), function (link) {
+    link.href = "https://github.com/" + slug + "/blob/main/" + link.getAttribute("data-doc");
+  });
+
+  function fail(message) {
+    statusEl.textContent = message;
+    statusEl.classList.add("error");
+  }
+
+  fetch(api, { headers: { Accept: "application/vnd.github+json" } })
+    .then(function (response) {
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      return response.json();
+    })
+    .then(function (release) {
+      var apk = (release.assets || []).filter(function (asset) {
+        return /\.apk$/i.test(asset.name);
+      })[0];
+      var sum = (release.assets || []).filter(function (asset) {
+        return /\.sha256$/i.test(asset.name);
+      })[0];
+
+      if (!apk) throw new Error("sin APK en la última release");
+
+      downloadEl.href = apk.browser_download_url;
+      var sizeMb = (apk.size / (1024 * 1024)).toFixed(1);
+      statusEl.textContent =
+        "Última versión: " + release.tag_name + " · " + sizeMb + " MB · publicado el " +
+        new Date(release.published_at).toLocaleDateString("es-ES");
+
+      if (!sum) {
+        checksumEl.textContent = "Consulta el archivo .sha256 en la página de la release.";
+        return null;
+      }
+      return fetch(sum.browser_download_url)
+        .then(function (r) { return r.text(); })
+        .then(function (text) {
+          checksumEl.textContent = text.trim();
+        });
+    })
+    .catch(function (error) {
+      fail(
+        "No se pudo cargar la última versión (" + error.message +
+        "). Usa el botón Todas las versiones para descargarla desde GitHub."
+      );
+      checksumEl.textContent = "Disponible en la página de cada release.";
+    });
+})();
+</script>
+</body>
+</html>

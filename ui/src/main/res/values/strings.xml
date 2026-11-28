@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Paso a Trazo</string>
+    <!-- Home -->
+    <string name="home_greeting">Hola de nuevo</string>
+    <string name="home_subtitle">Un trazo a la vez. Sin prisa, sin anuncios.</string>
+    <string name="home_streak_days">%1$d días seguidos</string>
+    <string name="home_streak_none">Empieza tu racha hoy</string>
+    <string name="home_continue">Continuar dibujando</string>
+    <string name="home_last_drawing">Último dibujo: %1$s</string>
+    <string name="home_free_canvas">Lienzo libre</string>
+    <string name="home_progress">%1$d de %2$d lecciones</string>
+    <string name="home_lessons_title">Lecciones</string>
+    <string name="home_see_all">Ver todas</string>
+    <string name="home_gallery">Galería</string>
+    <string name="home_settings">Ajustes</string>
+
+    <!-- Lessons -->
+    <string name="lessons_title">Lecciones</string>
+    <string name="lessons_subtitle">Elige un nivel y sigue los pasos</string>
+    <string name="lessons_empty">Todavía no hay lecciones disponibles</string>
+    <string name="lessons_minutes">%1$d min</string>
+    <string name="lessons_steps">%1$d pasos</string>
+    <string name="lessons_completed">Completada</string>
+    <string name="lessons_in_progress">En curso</string>
+    <string name="lessons_load_error">No se pudieron cargar todas las lecciones</string>
+    <string name="level_all">Todas</string>
+    <string name="level_beginner">Principiante</string>
+    <string name="level_intermediate">Intermedio</string>
+    <string name="level_advanced">Avanzado</string>
+
+    <!-- Lesson player -->
+    <string name="lesson_step_of">Paso %1$d de %2$d</string>
+    <string name="lesson_next">Siguiente</string>
+    <string name="lesson_previous">Anterior</string>
+    <string name="lesson_repeat">Repetir</string>
+    <string name="lesson_show_result">Ver resultado</string>
+    <string name="lesson_hide_result">Ocultar resultado</string>
+    <string name="lesson_finish">Terminar lección</string>
+    <string name="lesson_result_title">Así queda el dibujo</string>
+    <string name="lesson_completed_title">Lección completada</string>
+    <string name="lesson_completed_body">Buen trabajo. Puedes repetirla cuando quieras o probar la siguiente.</string>
+    <string name="lesson_guides_visible">Guías visibles</string>
+    <string name="lesson_clear">Borrar mi trazo</string>
+    <string name="lesson_not_found">No se encontró la lección</string>
+    <string name="lesson_practice_hint">Dibuja encima de las guías</string>
+
+    <!-- Editor -->
+    <string name="editor_untitled">Sin título</string>
+    <string name="editor_rename">Renombrar</string>
+    <string name="editor_saved">Guardado</string>
+    <string name="editor_saving">Guardando…</string>
+    <string name="editor_unsaved">Sin guardar</string>
+    <string name="editor_save_failed">No se pudo guardar el dibujo</string>
+    <string name="editor_exit_title">¿Salir del dibujo?</string>
+    <string name="editor_exit_body">Puedes guardar antes de salir o descartar los cambios.</string>
+    <string name="editor_exit_save">Guardar y salir</string>
+    <string name="editor_exit_discard">Descartar</string>
+
+    <string name="tool_pencil">Lápiz</string>
+    <string name="tool_pen">Pluma</string>
+    <string name="tool_marker">Marcador</string>
+    <string name="tool_eraser">Borrador</string>
+    <string name="tool_size">Grosor</string>
+    <string name="tool_opacity">Opacidad</string>
+    <string name="tool_color">Color</string>
+    <string name="tool_layers">Capas</string>
+    <string name="tool_undo">Deshacer</string>
+    <string name="tool_redo">Rehacer</string>
+    <string name="tool_clear_layer">Borrar capa</string>
+    <string name="tool_reset_zoom">Centrar</string>
+    <string name="tool_rotation">Rotación con dos dedos</string>
+    <string name="tool_more">Más opciones</string>
+
+    <string name="layers_title">Capas</string>
+    <string name="layer_default_name">Capa %1$d</string>
+    <string name="layer_add">Añadir capa</string>
+    <string name="layer_delete">Eliminar capa</string>
+    <string name="layer_max_reached">Máximo de capas alcanzado</string>
+    <string name="layer_min_reached">Debe quedar al menos una capa</string>
+    <string name="layer_visible">Visible</string>
+    <string name="layer_hidden">Oculta</string>
+    <string name="layer_opacity">Opacidad de la capa</string>
+    <string name="layer_active">Capa activa</string>
+
+    <!-- Gallery -->
+    <string name="gallery_title">Galería</string>
+    <string name="gallery_empty_title">Aquí vivirán tus dibujos</string>
+    <string name="gallery_empty_body">Crea un lienzo o empieza una lección y tus dibujos aparecerán en esta galería.</string>
+    <string name="gallery_new">Nuevo dibujo</string>
+    <string name="gallery_delete_title">¿Borrar el dibujo?</string>
+    <string name="gallery_delete_body">Esta acción no se puede deshacer.</string>
+    <string name="gallery_duplicate">Duplicar</string>
+    <string name="gallery_copy_name">%1$s (copia)</string>
+    <string name="gallery_export_png">Exportar PNG</string>
+    <string name="gallery_export_jpg">Exportar JPG</string>
+    <string name="gallery_export_project">Exportar proyecto</string>
+    <string name="gallery_share">Compartir</string>
+    <string name="gallery_exported">Imagen guardada</string>
+    <string name="gallery_export_failed">No se pudo exportar</string>
+    <string name="gallery_strokes">%1$d trazos</string>
+    <string name="gallery_open">Abrir</string>
+    <string name="gallery_share_chooser">Compartir dibujo</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_appearance">Apariencia</string>
+    <string name="settings_theme">Tema</string>
+    <string name="settings_theme_system">Sistema</string>
+    <string name="settings_theme_light">Claro</string>
+    <string name="settings_theme_dark">Oscuro</string>
+    <string name="settings_language">Idioma</string>
+    <string name="settings_language_es">Español</string>
+    <string name="settings_language_en">English</string>
+    <string name="settings_handedness">Mano dominante</string>
+    <string name="settings_right">Diestro</string>
+    <string name="settings_left">Zurdo</string>
+    <string name="settings_canvas">Lienzo</string>
+    <string name="settings_guides">Mostrar guías en las lecciones</string>
+    <string name="settings_rotation">Permitir rotación con dos dedos</string>
+    <string name="settings_data">Datos</string>
+    <string name="settings_reset_progress">Reiniciar progreso</string>
+    <string name="settings_reset_title">¿Reiniciar el progreso?</string>
+    <string name="settings_reset_body">Se borrarán las lecciones completadas y tu racha. Tus dibujos se conservan.</string>
+    <string name="settings_about">Acerca de</string>
+    <string name="settings_privacy">Privacidad</string>
+    <string name="settings_licenses">Licencias</string>
+    <string name="settings_version">Versión %1$s</string>
+    <string name="settings_open_source">Código abierto</string>
+    <string name="settings_check_updates">Buscar actualizaciones</string>
+    <string name="settings_check_updates_hint">Abre la página de descargas en tu navegador. La app no se conecta a internet.</string>
+
+    <!-- About / privacy -->
+    <string name="about_title">Acerca de</string>
+    <string name="about_intro">Paso a Trazo es una app para aprender a dibujar paso a paso y practicar en un lienzo libre. Es gratis, sin anuncios y sin cuentas.</string>
+    <string name="about_license_title">Contenido original</string>
+    <string name="about_license_body">Las lecciones, los iconos y la interfaz son originales, creados para este proyecto. Las librerías de terceros conservan sus licencias, detalladas en LICENSES.md.</string>
+    <string name="about_no_data_title">Sin datos recolectados</string>
+    <string name="about_no_data_body">No hay analítica, ni publicidad, ni rastreadores. Todo lo que dibujas se queda en tu dispositivo.</string>
+    <string name="about_no_internet_title">Sin permiso de internet</string>
+    <string name="about_no_internet_body">La app no declara el permiso INTERNET. Funciona por completo sin conexión.</string>
+    <string name="privacy_title">Privacidad</string>
+    <string name="privacy_summary">No se recolecta ningún dato personal.</string>
+    <string name="privacy_body">Paso a Trazo no tiene servidores ni backend. Los dibujos, el progreso y los ajustes se guardan solo en tu dispositivo. Si exportas una imagen, se escribe donde tú elijas mediante el selector del sistema o la galería del teléfono.</string>
+    <string name="privacy_permissions">Permisos solicitados</string>
+    <string name="privacy_none">Ninguno.</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_skip">Saltar</string>
+    <string name="onboarding_next">Siguiente</string>
+    <string name="onboarding_start">Empezar a dibujar</string>
+    <string name="onboarding_1_title">Aprende paso a paso</string>
+    <string name="onboarding_1_body">Más de veinte lecciones originales te guían trazo a trazo, de formas simples a dibujos completos.</string>
+    <string name="onboarding_2_title">Dibuja sin límites</string>
+    <string name="onboarding_2_body">Lápiz, pluma, marcador y borrador con capas, deshacer ilimitado, zoom y soporte de lápiz con presión.</string>
+    <string name="onboarding_3_title">Tuyo y privado</string>
+    <string name="onboarding_3_body">Sin anuncios, sin cuentas y sin internet. Tus dibujos se quedan en tu teléfono y puedes exportarlos cuando quieras.</string>
+
+    <!-- Common -->
+    <string name="common_ok">Aceptar</string>
+    <string name="common_cancel">Cancelar</string>
+    <string name="common_delete">Borrar</string>
+    <string name="common_save">Guardar</string>
+    <string name="common_close">Cerrar</string>
+    <string name="common_done">Listo</string>
+    <string name="common_back">Atrás</string>
+    <string name="common_retry">Reintentar</string>
+    <string name="common_loading">Cargando…</string>
+    <string name="error_generic">Algo salió mal</string>
+
+    <!-- Accessibility -->
+    <string name="a11y_canvas">Lienzo de dibujo</string>
+    <string name="a11y_back">Volver</string>
+    <string name="a11y_close">Cerrar</string>
+    <string name="a11y_color_swatch">Color %1$s</string>
+    <string name="a11y_layer_row">Capa %1$s, %2$s</string>
+    <string name="a11y_step_progress">Progreso del paso</string>
+</resources>

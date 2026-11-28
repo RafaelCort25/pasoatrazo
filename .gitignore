@@ -1,0 +1,24 @@
+﻿# Gradle / Android
+.gradle/
+build/
+local.properties
+*.iml
+.idea/
+captures/
+.cxx/
+*.hprof
+
+# Signing material must never be committed
+*.jks
+*.keystore
+keystore.properties
+keys/
+
+# Outputs
+*.apk
+*.aab
+dist/
+
+# OS
+.DS_Store
+Thumbs.db

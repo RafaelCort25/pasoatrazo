@@ -1,0 +1,352 @@
+{
+  "schemaVersion": 1,
+  "id": "mano",
+  "title": {
+    "es": "Mano",
+    "en": "Hand"
+  },
+  "description": {
+    "es": "Palma y cinco dedos simplificados.",
+    "en": "Palm and five simplified fingers."
+  },
+  "level": "advanced",
+  "estimatedMinutes": 12,
+  "tags": [
+    "figura",
+    "anatomia"
+  ],
+  "steps": [
+    {
+      "title": {
+        "es": "Palma",
+        "en": "Palm"
+      },
+      "guides": [
+        {
+          "points": [
+            {
+              "x": 0.36,
+              "y": 0.84
+            },
+            {
+              "x": 0.32,
+              "y": 0.56
+            },
+            {
+              "x": 0.66,
+              "y": 0.52
+            },
+            {
+              "x": 0.7,
+              "y": 0.8
+            },
+            {
+              "x": 0.36,
+              "y": 0.84
+            }
+          ],
+          "closed": false,
+          "width": 0.007,
+          "role": "main"
+        }
+      ],
+      "hint": {
+        "es": "La palma es un trapecio redondeado.",
+        "en": "The palm is a rounded trapezoid."
+      }
+    },
+    {
+      "title": {
+        "es": "Dedos",
+        "en": "Fingers"
+      },
+      "guides": [
+        {
+          "points": [
+            {
+              "x": 0.36,
+              "y": 0.56
+            },
+            {
+              "x": 0.34,
+              "y": 0.3
+            },
+            {
+              "x": 0.42,
+              "y": 0.28
+            },
+            {
+              "x": 0.44,
+              "y": 0.54
+            }
+          ],
+          "closed": false,
+          "width": 0.006,
+          "role": "main"
+        },
+        {
+          "points": [
+            {
+              "x": 0.47,
+              "y": 0.53
+            },
+            {
+              "x": 0.47,
+              "y": 0.24
+            },
+            {
+              "x": 0.55,
+              "y": 0.24
+            },
+            {
+              "x": 0.55,
+              "y": 0.52
+            }
+          ],
+          "closed": false,
+          "width": 0.006,
+          "role": "main"
+        },
+        {
+          "points": [
+            {
+              "x": 0.58,
+              "y": 0.52
+            },
+            {
+              "x": 0.61,
+              "y": 0.28
+            },
+            {
+              "x": 0.69,
+              "y": 0.3
+            },
+            {
+              "x": 0.66,
+              "y": 0.54
+            }
+          ],
+          "closed": false,
+          "width": 0.006,
+          "role": "main"
+        }
+      ],
+      "hint": {
+        "es": "Tres dedos hacia arriba.",
+        "en": "Three fingers upwards."
+      }
+    },
+    {
+      "title": {
+        "es": "Meñique",
+        "en": "Little finger"
+      },
+      "guides": [
+        {
+          "points": [
+            {
+              "x": 0.68,
+              "y": 0.54
+            },
+            {
+              "x": 0.76,
+              "y": 0.4
+            },
+            {
+              "x": 0.82,
+              "y": 0.44
+            },
+            {
+              "x": 0.72,
+              "y": 0.6
+            }
+          ],
+          "closed": false,
+          "width": 0.005,
+          "role": "accent"
+        }
+      ],
+      "hint": {
+        "es": "El meñique es más corto y curvo.",
+        "en": "The little finger is shorter and curved."
+      }
+    },
+    {
+      "title": {
+        "es": "Pulgar",
+        "en": "Thumb"
+      },
+      "guides": [
+        {
+          "points": [
+            {
+              "x": 0.34,
+              "y": 0.7
+            },
+            {
+              "x": 0.3208,
+              "y": 0.6946
+            },
+            {
+              "x": 0.3031,
+              "y": 0.6916
+            },
+            {
+              "x": 0.287,
+              "y": 0.6907
+            },
+            {
+              "x": 0.2727,
+              "y": 0.6919
+            },
+            {
+              "x": 0.2602,
+              "y": 0.6948
+            },
+            {
+              "x": 0.2496,
+              "y": 0.6993
+            },
+            {
+              "x": 0.241,
+              "y": 0.7051
+            },
+            {
+              "x": 0.2344,
+              "y": 0.7121
+            },
+            {
+              "x": 0.23,
+              "y": 0.72
+            },
+            {
+              "x": 0.2278,
+              "y": 0.7287
+            },
+            {
+              "x": 0.2279,
+              "y": 0.7379
+            },
+            {
+              "x": 0.2304,
+              "y": 0.7474
+            },
+            {
+              "x": 0.2353,
+              "y": 0.7571
+            },
+            {
+              "x": 0.2428,
+              "y": 0.7666
+            },
+            {
+              "x": 0.253,
+              "y": 0.7759
+            },
+            {
+              "x": 0.2658,
+              "y": 0.7847
+            },
+            {
+              "x": 0.2815,
+              "y": 0.7928
+            },
+            {
+              "x": 0.3,
+              "y": 0.8
+            }
+          ],
+          "closed": false,
+          "width": 0.006,
+          "role": "accent"
+        }
+      ],
+      "hint": {
+        "es": "El pulgar sale hacia un lado.",
+        "en": "The thumb comes out sideways."
+      }
+    },
+    {
+      "title": {
+        "es": "Pliegues",
+        "en": "Creases"
+      },
+      "guides": [
+        {
+          "points": [
+            {
+              "x": 0.4,
+              "y": 0.66
+            },
+            {
+              "x": 0.4367,
+              "y": 0.6567
+            },
+            {
+              "x": 0.4733,
+              "y": 0.6533
+            },
+            {
+              "x": 0.51,
+              "y": 0.65
+            },
+            {
+              "x": 0.5467,
+              "y": 0.6467
+            },
+            {
+              "x": 0.5833,
+              "y": 0.6433
+            },
+            {
+              "x": 0.62,
+              "y": 0.64
+            }
+          ],
+          "closed": false,
+          "width": 0.003,
+          "role": "detail"
+        },
+        {
+          "points": [
+            {
+              "x": 0.42,
+              "y": 0.74
+            },
+            {
+              "x": 0.4567,
+              "y": 0.7367
+            },
+            {
+              "x": 0.4933,
+              "y": 0.7333
+            },
+            {
+              "x": 0.53,
+              "y": 0.73
+            },
+            {
+              "x": 0.5667,
+              "y": 0.7267
+            },
+            {
+              "x": 0.6033,
+              "y": 0.7233
+            },
+            {
+              "x": 0.64,
+              "y": 0.72
+            }
+          ],
+          "closed": false,
+          "width": 0.003,
+          "role": "detail"
+        }
+      ],
+      "hint": {
+        "es": "Dos pliegues dan volumen.",
+        "en": "Two creases add volume."
+      }
+    }
+  ]
+}

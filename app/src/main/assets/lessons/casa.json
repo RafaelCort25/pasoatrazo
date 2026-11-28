@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "id": "casa",
+  "title": {
+    "es": "Casa",
+    "en": "House"
+  },
+  "description": {
+    "es": "Rectángulos, un triángulo y una puerta.",
+    "en": "Rectangles, a triangle and a door."
+  },
+  "level": "beginner",
+  "estimatedMinutes": 4,
+  "tags": [
+    "arquitectura",
+    "formas"
+  ],
+  "steps": [
+    {
+      "title": {
+        "es": "Muros",
+        "en": "Walls"
+      },
+      "guides": [
+        {
+          "points": [
+            {
+              "x": 0.28,
+              "y": 0.72
+            },
+            {
+              "x": 0.28,
+              "y": 0.46
+            },
+            {
+              "x": 0.72,
+              "y": 0.46
+            },
+            {
+              "x": 0.72,
+              "y": 0.72
+            },
+            {
+              "x": 0.28,
+              "y": 0.72
+            }
+          ],
+          "closed": false,
+          "width": 0.007,
+          "role": "main"
+        }
+      ],
+      "hint": {
+        "es": "Un rectángulo firme para la base.",
+        "en": "A firm rectangle for the base."
+      }
+    },
+    {
+      "title": {
+        "es": "Tejado",
+        "en": "Roof"
+      },
+      "guides": [
+        {
+          "points": [
+            {
+              "x": 0.24,
+              "y": 0.46
+            },
+            {
+              "x": 0.5,
+              "y": 0.26
+            },
+            {
+              "x": 0.76,
+              "y": 0.46
+            }
+          ],
+          "closed": false,
+          "width": 0.007,
+          "role": "accent"
+        }
+      ],
+      "hint": {
+        "es": "El tejado es un triángulo abierto.",
+        "en": "The roof is an open triangle."
+      }
+    },
+    {
+      "title": {
+        "es": "Puerta y ventana",
+        "en": "Door and window"
+      },
+      "guides": [
+        {
+          "points": [
+            {
+              "x": 0.44,
+              "y": 0.72
+            },
+            {
+              "x": 0.44,
+              "y": 0.58
+            },
+            {
+              "x": 0.54,
+              "y": 0.58
+            },
+            {
+              "x": 0.54,
+              "y": 0.72
+            }
+          ],
+          "closed": false,
+          "width": 0.005,
+          "role": "detail"
+        },
+        {
+          "points": [
+            {
+              "x": 0.6,
+              "y": 0.56
+            },
+            {
+              "x": 0.68,
+              "y": 0.56
+            },
+            {
+              "x": 0.68,
+              "y": 0.62
+            },
+            {
+              "x": 0.6,
+              "y": 0.62
+            },
+            {
+              "x": 0.6,
+              "y": 0.56
+            }
+          ],
+          "closed": false,
+          "width": 0.005,
+          "role": "detail"
+        }
+      ],
+      "hint": {
+        "es": "Una puerta baja y una ventana cuadrada.",
+        "en": "A low door and a square window."
+      }
+    },
+    {
+      "title": {
+        "es": "Chimenea",
+        "en": "Chimney"
+      },
+      "guides": [
+        {
+          "points": [
+            {
+              "x": 0.6,
+              "y": 0.36
+            },
+            {
+              "x": 0.6,
+              "y": 0.28
+            },
+            {
+              "x": 0.66,
+              "y": 0.28
+            },
+            {
+              "x": 0.66,
+              "y": 0.4
+            }
+          ],
+          "closed": false,
+          "width": 0.005,
+          "role": "detail"
+        }
+      ],
+      "hint": {
+        "es": "Añade la chimenea sobre el tejado.",
+        "en": "Add the chimney on the roof."
+      }
+    }
+  ]
+}

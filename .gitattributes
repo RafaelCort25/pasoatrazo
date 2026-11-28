@@ -1,0 +1,33 @@
+# Normalise line endings so the repo behaves the same on Windows, macOS and CI.
+* text=auto
+
+# Gradle wrapper: the Unix script must keep LF and be executable.
+gradlew      text eol=lf
+gradlew.bat  text eol=crlf
+*.sh         text eol=lf
+*.bat        text eol=crlf
+
+# Source and docs stay LF everywhere (CI, diffs, tooling).
+.gitattributes text eol=lf
+*.kt          text eol=lf
+*.kts         text eol=lf
+*.md          text eol=lf
+*.json        text eol=lf
+*.yml         text eol=lf
+*.yaml        text eol=lf
+*.toml        text eol=lf
+*.xml         text eol=lf
+*.pro         text eol=lf
+*.html        text eol=lf
+*.css         text eol=lf
+*.js          text eol=lf
+*.py          text eol=lf
+
+# Binary assets
+*.png        binary
+*.jpg        binary
+*.jpeg       binary
+*.jks        binary
+*.keystore   binary
+*.apk        binary
+*.jar        binary

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Original mark: one practice stroke and two step dots, inside the safe zone. -->
+    <path
+        android:pathData="M34,74 C40,52 46,40 54,46 C62,52 66,60 74,50"
+        android:strokeColor="#FFFDF8"
+        android:strokeWidth="9"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+    <path
+        android:fillColor="#1D1D1F"
+        android:pathData="M40,80m-5,0a5,5 0,1 1,10 0a5,5 0,1 1,-10 0" />
+    <path
+        android:fillColor="#1D1D1F"
+        android:pathData="M54,80m-5,0a5,5 0,1 1,10 0a5,5 0,1 1,-10 0" />
+</vector>
